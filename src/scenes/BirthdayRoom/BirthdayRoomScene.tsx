@@ -534,11 +534,12 @@ export function BirthdayRoomScene() {
     if (candlesBlown) return;
     setCandlesBlown(true);
     setTeddyPose('celebrating');
+    startMusic();
     sayDialogue(
       'Happy Birthday!! Look at the lights and petals! Now cut the chocolate cake!',
       7000
     );
-  }, [candlesBlown, sayDialogue, setCandlesBlown, setTeddyPose]);
+  }, [candlesBlown, sayDialogue, setCandlesBlown, setTeddyPose, startMusic]);
 
   const handleCutCake = () => {
     if (cakeCut) return;
