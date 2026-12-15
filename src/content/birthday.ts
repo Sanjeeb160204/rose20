@@ -8,6 +8,6 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
   greetingMessage:
     'Happy Birthday! May today be the beginning of another beautiful chapter in your life.',
   wishPrompt: 'Make a Wish!',
-  musicMediaKey: '',
+  musicMediaKey: 'songs/आज तेरा दिन है.mp3',
   candleCount: 5,
 };

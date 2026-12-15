@@ -30,7 +30,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_1st.webp",
-        "src": "/diary/diary_1st.webp"
+        "src": "/api/media/redirect?key=diary/diary_1st.webp"
       }
     ]
   },
@@ -48,7 +48,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_2nd.webp",
-        "src": "/diary/diary_2nd.webp"
+        "src": "/api/media/redirect?key=diary/diary_2nd.webp"
       }
     ]
   },
@@ -66,7 +66,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_3rd.webp",
-        "src": "/diary/diary_3rd.webp"
+        "src": "/api/media/redirect?key=diary/diary_3rd.webp"
       }
     ]
   },
@@ -83,11 +83,11 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_4th (2).webp",
-        "src": "/diary/diary_4th%20(2).webp"
+        "src": "/api/media/redirect?key=diary/diary_4th%20(2).webp"
       },
       {
         "filename": "diary_4th.webp",
-        "src": "/diary/diary_4th.webp"
+        "src": "/api/media/redirect?key=diary/diary_4th.webp"
       }
     ]
   },
@@ -105,11 +105,11 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_5th (2).jpg",
-        "src": "/diary/diary_5th%20(2).jpg"
+        "src": "/api/media/redirect?key=diary/diary_5th%20(2).jpg"
       },
       {
         "filename": "diary_5th.jpg",
-        "src": "/diary/diary_5th.jpg"
+        "src": "/api/media/redirect?key=diary/diary_5th.jpg"
       }
     ]
   },
@@ -127,7 +127,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_6th.webp",
-        "src": "/diary/diary_6th.webp"
+        "src": "/api/media/redirect?key=diary/diary_6th.webp"
       }
     ]
   },
@@ -144,7 +144,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_7th.webp",
-        "src": "/diary/diary_7th.webp"
+        "src": "/api/media/redirect?key=diary/diary_7th.webp"
       }
     ]
   },
@@ -162,7 +162,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_8th.webp",
-        "src": "/diary/diary_8th.webp"
+        "src": "/api/media/redirect?key=diary/diary_8th.webp"
       }
     ]
   },
@@ -180,7 +180,7 @@ export const DIARY_SPREADS: DiarySpread[] = [
     "photos": [
       {
         "filename": "diary_9th.webp",
-        "src": "/diary/diary_9th.webp"
+        "src": "/api/media/redirect?key=diary/diary_9th.webp"
       }
     ]
   }
