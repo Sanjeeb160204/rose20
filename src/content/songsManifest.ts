@@ -14,7 +14,7 @@ export interface SongTrack {
 }
 
 export const STAGE_BACKGROUND = {
-  path: '/songs/stage.png',
+  path: '/api/media/redirect?key=songs/stage.png',
   filename: "stage.png",
 } as const;
 

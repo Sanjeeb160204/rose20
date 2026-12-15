@@ -12,11 +12,11 @@ type SequenceStage = 'intro' | 'first' | 'transition' | 'second' | 'complete';
 
 const VIDEOS = {
   first: {
-    src: '/videos/1st.mp4',
+    src: '/api/media/redirect?key=videos/1st.mp4',
     label: 'Your First Message ❤️',
   },
   second: {
-    src: '/videos/2nd.mp4',
+    src: '/api/media/redirect?key=videos/2nd.mp4',
     label: 'Your Second Message 🤍',
   },
 } as const;
@@ -905,7 +905,7 @@ export function TheatreRoomScene() {
                   <div className={styles.openingEnvelopeBack} />
                   <div className={styles.openingLetterPeek}>
                     <img
-                      src="/images/letter.jpg"
+                      src="/api/media/redirect?key=images/letter.jpg"
                       alt=""
                       className={styles.openingLetterPeekImg}
                     />
@@ -933,7 +933,7 @@ export function TheatreRoomScene() {
                 </button>
                 <div className={styles.letterFrame}>
                   <img
-                    src="/images/letter.jpg"
+                    src="/api/media/redirect?key=images/letter.jpg"
                     alt="A heartfelt letter from me"
                     className={styles.letterImage}
                   />
@@ -983,7 +983,7 @@ export function TheatreRoomScene() {
                 </button>
                 <div className={styles.cardVideoFrame}>
                   <video
-                    src="/videos/card.mp4"
+                    src="/api/media/redirect?key=videos/card.mp4"
                     className={styles.cardVideo}
                     controls
                     autoPlay
