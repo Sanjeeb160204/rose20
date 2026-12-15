@@ -1,0 +1,616 @@
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 25%, #2a1812 0%, #160c09 55%, #0c0605 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 20px 36px;
+}
+
+/* Warm ambient lamp glow */
+.ambientGlow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 204, 122, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 50% 52%, rgba(230, 178, 102, 0.1) 0%, transparent 60%);
+}
+
+/* Closed Diary Desk View */
+.deskStage {
+  position: relative;
+  z-index: 5;
+  width: min(94vw, 860px);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.deskStageZooming {
+  transform: scale(1.12) translateY(-10px);
+  opacity: 0;
+}
+
+.woodenDesk {
+  position: relative;
+  width: 100%;
+  padding: 46px 32px 42px;
+  border-radius: 22px;
+  background:
+    linear-gradient(165deg, rgba(84, 46, 26, 0.96) 0%, rgba(52, 26, 15, 0.98) 65%, rgba(36, 17, 10, 1) 100%);
+  border: 1px solid rgba(217, 176, 102, 0.25);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 224, 170, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+/* Big Bouquet of Roses */
+.roseBouquet {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  animation: gentleSway 5s ease-in-out infinite alternate;
+}
+
+@keyframes gentleSway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* Closed Vintage Diary Button */
+.closedDiaryBtn {
+  position: relative;
+  width: 290px;
+  height: 380px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1100px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.closedDiaryBtn:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.diaryCover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 18px 18px 8px;
+  background: linear-gradient(145deg, #751e34 0%, #4d1021 52%, #2c0711 100%);
+  border: 2px solid rgba(226, 186, 112, 0.65);
+  transform: rotateX(16deg) rotateY(-12deg) rotateZ(-2deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    5px 6px 0 0 #e9d9b8,
+    9px 10px 0 0 #d5c097,
+    13px 14px 0 0 #420c1b,
+    -14px 22px 38px rgba(0, 0, 0, 0.72),
+    inset 16px 0 22px rgba(0, 0, 0, 0.42),
+    0 0 36px rgba(230, 185, 105, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  color: #f5deb3;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.closedDiaryBtn:hover .diaryCover {
+  transform: rotateX(10deg) rotateY(-6deg) rotateZ(-1deg);
+}
+
+.diaryCoverGoldFrame {
+  position: absolute;
+  inset: 16px;
+  border: 1.5px solid rgba(230, 199, 139, 0.55);
+  border-radius: 4px 12px 12px 4px;
+  pointer-events: none;
+}
+
+.diaryCornerTL,
+.diaryCornerTR,
+.diaryCornerBL,
+.diaryCornerBR {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #e6c78b;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.diaryCornerTL {
+  top: 22px;
+  left: 22px;
+  border-width: 2px 0 0 2px;
+}
+
+.diaryCornerTR {
+  top: 22px;
+  right: 22px;
+  border-width: 2px 2px 0 0;
+}
+
+.diaryCornerBL {
+  bottom: 22px;
+  left: 22px;
+  border-width: 0 0 2px 2px;
+}
+
+.diaryCornerBR {
+  bottom: 22px;
+  right: 22px;
+  border-width: 0 2px 2px 0;
+}
+
+.diaryClasp {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 44px;
+  border-radius: 4px 8px 8px 4px;
+  background: linear-gradient(135deg, #f3dca8, #b68a40);
+  border: 1px solid #6e4f1d;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.diaryCoverTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #f8e4bc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.openPrompt {
+  margin-top: 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #f7dfb0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Desk Inkpot & Peacock Feather */
+.deskInkpotWrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+}
+
+/* Decorative Roses & Dry Leaves */
+.deskRose {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff9eb5, #a82443 65%, #5c0f22);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    inset 0 0 6px rgba(255, 220, 230, 0.35);
+  pointer-events: none;
+}
+
+.deskRose1 {
+  left: 28px;
+  bottom: 24px;
+  transform: rotate(-12deg);
+}
+
+.deskRose2 {
+  right: 34px;
+  top: 28px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle at 35% 35%, #ffd0dc, #c43c5d 68%, #6e162c);
+}
+
+.deskRose3 {
+  left: 118px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+}
+
+.deskLeaf {
+  position: absolute;
+  width: 26px;
+  height: 12px;
+  border-radius: 50% 0 50% 0;
+  background: linear-gradient(135deg, #b87c3e, #6e4219);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.deskLeaf1 {
+  left: 64px;
+  bottom: 22px;
+  transform: rotate(28deg);
+}
+
+.deskLeaf2 {
+  right: 92px;
+  bottom: 26px;
+  transform: rotate(-34deg);
+}
+
+.deskLeaf3 {
+  right: 54px;
+  top: 52px;
+  transform: rotate(16deg);
+}
+
+/* Teddy Guide */
+.teddyDeskCorner {
+  position: fixed;
+  left: 24px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.teddyBubbleWrap {
+  max-width: 300px;
+  margin-bottom: 110px;
+  pointer-events: auto;
+}
+
+/* Open Two-Page Vintage Diary */
+.bookWrapper {
+  position: relative;
+  z-index: 10;
+  width: min(96vw, 1040px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: bookReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bookReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.openBook {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 14px;
+  background: #4b1020;
+  padding: 12px;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.7),
+    inset 0 0 18px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(217, 176, 102, 0.45);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.openBookTurning {
+  transform: scale(0.985);
+  opacity: 0.88;
+}
+
+/* Central Spine */
+.spineShadow {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(60, 35, 20, 0) 0%,
+    rgba(60, 35, 20, 0.24) 45%,
+    rgba(38, 20, 10, 0.38) 50%,
+    rgba(60, 35, 20, 0.24) 55%,
+    rgba(60, 35, 20, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pageLeft,
+.pageRight {
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 25%, #fcf6e8 0%, #f5ead2 68%, #ead9b8 100%);
+  padding: 30px 32px 36px;
+  color: #3b2416;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageLeft {
+  border-radius: 8px 0 0 8px;
+  border-right: 1px solid rgba(130, 95, 62, 0.28);
+  align-items: center;
+  justify-content: center;
+}
+
+.pageRight {
+  border-radius: 0 8px 8px 0;
+  justify-content: flex-start;
+}
+
+.pageBorder {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(155, 118, 76, 0.32);
+  pointer-events: none;
+}
+
+.pageNumberTag {
+  position: absolute;
+  bottom: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: rgba(92, 58, 36, 0.72);
+  letter-spacing: 0.08em;
+}
+
+.pageLeft .pageNumberTag {
+  left: 24px;
+}
+
+.pageRight .pageNumberTag {
+  right: 24px;
+}
+
+/* Photo Frames on Left Page */
+.photoSingleWrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoDoubleWrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.photoFrame {
+  background: #fffdf8;
+  padding: 10px 10px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(150, 115, 80, 0.35);
+  box-shadow: 0 10px 24px rgba(48, 28, 14, 0.22);
+  max-width: 100%;
+}
+
+.photoFrameLeftTilt {
+  transform: rotate(-4deg) translateY(-8px);
+}
+
+.photoFrameRightTilt {
+  transform: rotate(4deg) translateY(10px);
+}
+
+.diaryPhoto {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.photoDoubleWrap .diaryPhoto {
+  max-height: 240px;
+  max-width: 165px;
+}
+
+/* Right Page Writing */
+.entryHeading {
+  position: relative;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #4a2318;
+  margin: 4px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(155, 118, 76, 0.3);
+}
+
+.writingArea {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.75;
+  color: #3b2416;
+}
+
+.writingLine {
+  position: relative;
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.lineHidden {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.lineWriting {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.psLine {
+  margin-top: 18px;
+  font-size: 16.5px;
+  font-style: italic;
+  color: #5c3724;
+  border-top: 1px dashed rgba(155, 118, 76, 0.35);
+  padding-top: 10px;
+}
+
+/* Animated Peacock Feather Quill (nib at top-left 2,2, plume angled down-right) */
+.writingPen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: 12px;
+  margin-left: 0px;
+  z-index: 15;
+  pointer-events: none;
+  width: 64px;
+  height: 110px;
+  transform-origin: 2px 2px;
+}
+
+/* Navigation Controls */
+.bookControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.navBtn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 176, 102, 0.45);
+  background: rgba(45, 14, 23, 0.88);
+  color: #f6e2b8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(88, 24, 42, 0.95);
+}
+
+.navBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pageIndicator {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: #e6c78b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .woodenDesk {
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 18px;
+  }
+
+  .flowerVase,
+  .deskPen {
+    display: none;
+  }
+
+  .openBook {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .spineShadow {
+    display: none;
+  }
+
+  .pageLeft {
+    border-radius: 8px 8px 0 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(130, 95, 62, 0.28);
+    padding: 22px 18px 28px;
+  }
+
+  .pageRight {
+    border-radius: 0 0 8px 8px;
+    padding: 22px 18px 34px;
+  }
+
+  .writingArea {
+    font-size: 18px;
+  }
+
+  .teddyDeskCorner {
+    display: none;
+  }
+}

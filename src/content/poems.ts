@@ -1,0 +1,82 @@
+import { PoemFrameSlot } from '@/types';
+
+/**
+ * Editable Poetry Corner frame slots.
+ * All poem lines are intentionally left blank until the creator supplies original poetry.
+ * Supports English, Hindi (Devanagari), mixed-language, and handwritten poem image keys.
+ */
+export const POEM_FRAMES: PoemFrameSlot[] = [
+  {
+    id: 'poem-01',
+    title: 'Frame I — English Verse',
+    author: '',
+    language: 'english',
+    orientation: 'portrait',
+    size: 'lg',
+    frameStyle: 'ornate-gold',
+    lines: [],
+    xPercent: 18,
+    yPercent: 38,
+  },
+  {
+    id: 'poem-02',
+    title: 'Frame II — हिन्दी कविता',
+    author: '',
+    language: 'hindi',
+    orientation: 'portrait',
+    size: 'md',
+    frameStyle: 'walnut-gold',
+    lines: [],
+    xPercent: 38,
+    yPercent: 32,
+  },
+  {
+    id: 'poem-03',
+    title: 'Frame III — Mixed Verse',
+    author: '',
+    language: 'mixed',
+    orientation: 'landscape',
+    size: 'lg',
+    frameStyle: 'burgundy-velvet',
+    lines: [],
+    xPercent: 60,
+    yPercent: 36,
+  },
+  {
+    id: 'poem-04',
+    title: 'Frame IV — Handwritten Note',
+    author: '',
+    language: 'english',
+    orientation: 'square',
+    size: 'md',
+    frameStyle: 'ornate-gold',
+    lines: [],
+    handwrittenImageKey: '',
+    xPercent: 81,
+    yPercent: 34,
+  },
+  {
+    id: 'poem-05',
+    title: 'Frame V — Evening Lines',
+    author: '',
+    language: 'hindi',
+    orientation: 'landscape',
+    size: 'sm',
+    frameStyle: 'walnut-gold',
+    lines: [],
+    xPercent: 28,
+    yPercent: 66,
+  },
+  {
+    id: 'poem-06',
+    title: 'Frame VI — Moon & Mountains',
+    author: '',
+    language: 'english',
+    orientation: 'portrait',
+    size: 'md',
+    frameStyle: 'burgundy-velvet',
+    lines: [],
+    xPercent: 72,
+    yPercent: 65,
+  },
+];

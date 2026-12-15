@@ -1,0 +1,265 @@
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 8%, rgba(235, 195, 118, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 20%, #3a1929 0%, #1b1528 48%, #0b0e1a 100%);
+  padding: 3.9rem 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.architecture {
+  position: fixed;
+  inset: -14px;
+  pointer-events: none;
+  overflow: hidden;
+  transition: transform 0.25s ease-out;
+}
+
+.chandelier {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chandelierSway {
+  animation: chandelierDrift 6.5s ease-in-out infinite;
+}
+
+.chandelierChain {
+  width: 3px;
+  height: 22px;
+  background: linear-gradient(180deg, #8c6d3b, #d8b77a);
+}
+
+.chandelierRing {
+  width: 132px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(242, 206, 136, 0.88);
+  box-shadow:
+    0 0 42px rgba(242, 206, 136, 0.65),
+    inset 0 0 14px rgba(255, 236, 185, 0.45);
+}
+
+.chandelierGlow {
+  position: absolute;
+  top: 20px;
+  width: 460px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 156, 0.34) 0%,
+    rgba(235, 185, 105, 0.12) 45%,
+    transparent 72%
+  );
+  animation: sconcePulse 4.5s ease-in-out infinite alternate;
+}
+
+.wallSconceLeft,
+.wallSconceRight {
+  position: absolute;
+  top: 24%;
+  width: 180px;
+  height: 260px;
+  background: radial-gradient(
+    circle,
+    rgba(246, 204, 130, 0.2) 0%,
+    transparent 70%
+  );
+  animation: sconcePulse 3.8s ease-in-out infinite alternate;
+}
+
+.wallSconceLeft {
+  left: 3%;
+}
+
+.wallSconceRight {
+  right: 3%;
+  animation-delay: 1.5s;
+}
+
+.staircase {
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 85vw);
+  height: 170px;
+  opacity: 0.34;
+}
+
+.stairLanding {
+  width: 55%;
+  height: 34px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #4b3129 0%, #2a1a15 100%);
+  border-top: 2px solid var(--warm-gold);
+}
+
+.stairSteps {
+  width: 100%;
+  height: 136px;
+  background: repeating-linear-gradient(
+    180deg,
+    #3b241d 0px,
+    #3b241d 14px,
+    rgba(216, 183, 122, 0.28) 14px,
+    rgba(216, 183, 122, 0.28) 16px
+  );
+  clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+}
+
+.marbleFloor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24%;
+  background: linear-gradient(
+      180deg,
+      rgba(16, 24, 43, 0.35) 0%,
+      rgba(9, 14, 26, 0.92) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(245, 240, 232, 0.05) 0px,
+      rgba(245, 240, 232, 0.05) 90px,
+      rgba(216, 183, 122, 0.06) 90px,
+      rgba(216, 183, 122, 0.06) 92px
+    );
+  border-top: 1px solid rgba(216, 183, 122, 0.28);
+}
+
+.motesLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(248, 222, 166, 0.62);
+  animation: moteDrift 6s ease-in-out infinite;
+}
+
+.contentWrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: min(1260px, calc(100vw - 140px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.headerBlock {
+  text-align: center;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--warm-gold);
+  margin-bottom: 0.15rem;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.doorsGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.teddyStage {
+  position: fixed;
+  bottom: 14px;
+  left: 18px;
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  transition: transform 0.75s var(--ease-royal);
+  pointer-events: none;
+}
+
+@keyframes chandelierDrift {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(1.2deg);
+  }
+}
+
+@keyframes sconcePulse {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes moteDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-16px);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 900px) {
+  .contentWrap {
+    max-width: 96vw;
+  }
+
+  .doorsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teddyStage {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .doorsGrid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}

@@ -1,0 +1,102 @@
+.bandMember {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.memberSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Playing animations */
+.playingSway {
+  animation: bandSway 1.3s ease-in-out infinite alternate;
+}
+
+.playingBounce {
+  animation: bandBounce 0.65s ease-in-out infinite alternate;
+}
+
+.strumArm {
+  transform-origin: 148px 146px;
+  animation: strumMotion 0.42s ease-in-out infinite alternate;
+}
+
+.drumStickLeft {
+  transform-origin: 72px 158px;
+  animation: drumHitLeft 0.36s ease-in-out infinite alternate;
+}
+
+.drumStickRight {
+  transform-origin: 148px 158px;
+  animation: drumHitRight 0.36s ease-in-out 0.18s infinite alternate;
+}
+
+.keyPawLeft {
+  transform-origin: 74px 162px;
+  animation: keyTap 0.45s ease-in-out infinite alternate;
+}
+
+.keyPawRight {
+  transform-origin: 146px 162px;
+  animation: keyTap 0.45s ease-in-out 0.22s infinite alternate;
+}
+
+@keyframes bandSway {
+  0% {
+    transform: rotate(-2.2deg) translateY(0px);
+  }
+  100% {
+    transform: rotate(2.2deg) translateY(-3px);
+  }
+}
+
+@keyframes bandBounce {
+  0% {
+    transform: translateY(0px) scaleY(1);
+  }
+  100% {
+    transform: translateY(-4px) scaleY(1.02);
+  }
+}
+
+@keyframes strumMotion {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes drumHitLeft {
+  0% {
+    transform: rotate(-14deg);
+  }
+  100% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes drumHitRight {
+  0% {
+    transform: rotate(14deg);
+  }
+  100% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes keyTap {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}

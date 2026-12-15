@@ -1,0 +1,1300 @@
+.scene {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5.5rem 2rem 6.5rem;
+  background:
+    radial-gradient(circle at 20% 45%, rgba(232, 178, 92, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 75% 45%, rgba(255, 244, 224, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #160c0f 0%, #10070a 55%, #090406 100%);
+  color: #f7efe4;
+  transition: background 0.6s ease;
+}
+
+.scenePlaying {
+  background:
+    radial-gradient(circle at 22% 45%, rgba(244, 194, 108, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 72% 48%, rgba(255, 248, 232, 0.12) 0%, transparent 52%),
+    linear-gradient(180deg, #12080b 0%, #0b0406 60%, #060203 100%);
+}
+
+/* Warm wall sconces */
+.sconceLeft,
+.sconceRight {
+  position: absolute;
+  top: 18%;
+  width: 120px;
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(245, 190, 102, 0.22) 0%,
+    rgba(245, 190, 102, 0.05) 45%,
+    transparent 72%
+  );
+  filter: blur(8px);
+}
+
+.sconceLeft {
+  left: 3%;
+}
+
+.sconceRight {
+  right: 3%;
+}
+
+/* Main Cinema Stage */
+.cinemaStage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 210px 1fr minmax(320px, 560px);
+  align-items: center;
+  gap: 0;
+}
+
+/* Vintage Projector Rig */
+.projectorRig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 4;
+}
+
+.projectorGlow {
+  position: absolute;
+  top: 12px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 198, 110, 0.28) 0%,
+    rgba(245, 198, 110, 0.08) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.projectorActive .projectorGlow {
+  transform: scale(1.18);
+  opacity: 1;
+}
+
+.projectorBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reelsRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: -8px;
+  z-index: 2;
+}
+
+.reel {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 4px solid #c99a4b;
+  background:
+    radial-gradient(circle, #2a1a14 0%, #2a1a14 26%, transparent 27%),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(201, 154, 75, 0.7) 0deg 18deg,
+      rgba(32, 20, 16, 0.85) 18deg 60deg
+    );
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reelSmall {
+  width: 48px;
+  height: 48px;
+}
+
+.reelHub {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e6be73;
+  border: 2px solid #4a3018;
+}
+
+.reelSpinning {
+  animation: spinReel 2.2s linear infinite;
+}
+
+@keyframes spinReel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.projectorChassis {
+  position: relative;
+  width: 128px;
+  height: 76px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #4b382a 0%, #2b1e17 65%, #1d1410 100%);
+  border: 2px solid #8a6434;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 224, 170, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+.filmGate {
+  position: absolute;
+  left: 18px;
+  width: 44px;
+  height: 36px;
+  border-radius: 6px;
+  background: #1a110d;
+  border: 1px solid #6b4e29;
+}
+
+.projectorLens {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  margin-right: -22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d7b16a 0%, #6f5023 100%);
+  border: 2px solid #f0d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(246, 200, 114, 0.45);
+}
+
+.lensCore {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e2 0%, #f5c66e 60%, #a56e23 100%);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.lensLit .lensCore {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 22px 8px rgba(255, 232, 168, 0.85),
+    0 0 48px 16px rgba(245, 190, 96, 0.55);
+}
+
+/* Vintage Stand */
+.projectorStand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.standTop {
+  width: 144px;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5b3b23, #875a36, #5b3b23);
+  border-top: 1px solid #b58450;
+}
+
+.standPost {
+  width: 16px;
+  height: 110px;
+  background: linear-gradient(90deg, #3c2616, #6e482b, #3c2616);
+}
+
+.standBase {
+  width: 108px;
+  height: 12px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #3c2616, #7a5131, #3c2616);
+}
+
+/* Volumetric Light Beam */
+.lightBeamWrap {
+  position: relative;
+  height: 360px;
+  margin-left: -18px;
+  margin-right: -24px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0.58;
+  transition: opacity 0.5s ease;
+}
+
+.beamIntensified {
+  opacity: 0.96;
+}
+
+.lightBeamOuter {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 47%, 100% 4%, 100% 96%, 0% 53%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 236, 185, 0.42) 0%,
+    rgba(255, 236, 185, 0.16) 45%,
+    rgba(255, 245, 220, 0.04) 100%
+  );
+  filter: blur(4px);
+}
+
+.lightBeamInner {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 48.5%, 100% 15%, 100% 85%, 0% 51.5%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 246, 214, 0.52) 0%,
+    rgba(255, 242, 204, 0.18) 55%,
+    rgba(255, 248, 230, 0.03) 100%
+  );
+}
+
+.dustParticle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 244, 210, 0.8);
+  box-shadow: 0 0 6px rgba(255, 232, 175, 0.75);
+  animation: floatDust linear infinite;
+}
+
+@keyframes floatDust {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(26px, -18px);
+    opacity: 0;
+  }
+}
+
+/* White Cinema Projection Curtain */
+.curtainArea {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.curtainRod {
+  width: 104%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5d4024, #d6b16d 20%, #8b6334 50%, #d6b16d 80%, #5d4024);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.curtainFabric {
+  position: relative;
+  width: 100%;
+  padding: 1.4rem 1.8rem 1.5rem;
+  border-radius: 0 0 14px 14px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(222, 214, 200, 0.95) 0%,
+      rgba(250, 247, 240, 0.98) 14%,
+      rgba(255, 253, 248, 0.99) 50%,
+      rgba(250, 247, 240, 0.98) 86%,
+      rgba(222, 214, 200, 0.95) 100%
+    );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    inset 0 14px 28px rgba(0, 0, 0, 0.14),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2f2019;
+}
+
+.curtainFolds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(255, 255, 255, 0.06) 22px,
+    rgba(0, 0, 0, 0.025) 44px
+  );
+}
+
+.handwrittenHeader {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.handwrittenLabel {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #4a232b;
+  letter-spacing: 0.02em;
+}
+
+.handwrittenSub {
+  margin: 0.25rem 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #6b434b;
+}
+
+/* Portrait Video Projected Directly on Curtain */
+.projectedFrame {
+  position: relative;
+  z-index: 2;
+  width: min(260px, 56vw);
+  aspect-ratio: 9 / 16;
+  max-height: 54vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(20, 14, 12, 0.92);
+  box-shadow: 0 0 28px rgba(255, 232, 180, 0.25);
+  transition: box-shadow 0.4s ease;
+}
+
+.projectedFrameLit {
+  box-shadow:
+    0 0 36px rgba(255, 235, 185, 0.55),
+    0 0 70px rgba(244, 196, 114, 0.24);
+}
+
+.projectedVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: contrast(1.02) saturate(1.03);
+}
+
+.curtainPlayOverlay {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: radial-gradient(
+    circle,
+    rgba(18, 10, 12, 0.45) 0%,
+    rgba(18, 10, 12, 0.72) 100%
+  );
+  color: #fff6e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.curtainPlayOverlay:hover {
+  background: radial-gradient(
+    circle,
+    rgba(18, 10, 12, 0.35) 0%,
+    rgba(18, 10, 12, 0.62) 100%
+  );
+}
+
+.playGlyph {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 204, 128, 0.9);
+  background: rgba(74, 24, 34, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  padding-left: 3px;
+  box-shadow: 0 0 20px rgba(245, 204, 128, 0.4);
+}
+
+.playText {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: #f9e8c8;
+}
+
+/* Custom Cinema Controls */
+.cinemaControls {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(24, 14, 16, 0.88);
+  color: #f7efe4;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.controlBtn {
+  border: 1px solid rgba(230, 184, 106, 0.45);
+  background: rgba(230, 184, 106, 0.14);
+  color: #f9e6c2;
+  border-radius: 999px;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.controlBtn:hover {
+  background: rgba(230, 184, 106, 0.28);
+  border-color: rgba(230, 184, 106, 0.85);
+}
+
+.progressWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.progressSlider {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.progressSlider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f5cc7d;
+  border: 1px solid #3a2312;
+}
+
+.timeReadout {
+  font-size: 0.72rem;
+  color: #e4d4be;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.volumeGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.volumePopover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(24, 14, 16, 0.96);
+  border: 1px solid rgba(230, 184, 106, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  z-index: 10;
+}
+
+.volumeSlider {
+  width: 92px;
+  height: 5px;
+  border-radius: 999px;
+  accent-color: #f5cc7d;
+  cursor: pointer;
+}
+
+.muteMiniBtn {
+  border: 1px solid rgba(230, 184, 106, 0.4);
+  background: rgba(230, 184, 106, 0.14);
+  color: #f9e6c2;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sequenceSwitcher {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.switchBtn {
+  border: 1px solid rgba(74, 35, 43, 0.3);
+  background: rgba(255, 255, 255, 0.65);
+  color: #4a232b;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.switchBtnActive {
+  background: #4a232b;
+  color: #fff6e8;
+  border-color: #4a232b;
+}
+
+.farewellBar {
+  position: relative;
+  z-index: 4;
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Four Teddy Apology Banners Ending Scene */
+.apologyStage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1180px;
+  padding: 1rem 0.5rem;
+  animation: fadeInScene 0.9s ease forwards;
+}
+
+@keyframes fadeInScene {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apologyRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 1.25rem;
+  align-items: end;
+}
+
+.apologyBearCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  opacity: 0;
+  animation: teddyWalkIn 2.4s ease-out forwards;
+}
+
+.apologyBearCardWide {
+  grid-column: span 1;
+}
+
+.apologyNoAnim {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes teddyWalkIn {
+  0% {
+    opacity: 0;
+    transform: translateX(45vw) translateY(4px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.whiteBanner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 112px;
+  margin-bottom: -14px;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(210, 195, 175, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bannerText {
+  margin: 0;
+  color: #241815;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+.apologyTeddyWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.normalTeddySvg {
+  width: 112px;
+  height: 134px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+.returnBtn {
+  border: 1px solid rgba(230, 184, 106, 0.6);
+  background: rgba(74, 24, 34, 0.85);
+  color: #fff3df;
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Teddy Guide */
+.teddyWrap {
+  position: fixed;
+  left: 24px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dialoguePos {
+  margin-bottom: 0.5rem;
+  max-width: 320px;
+}
+
+.sanjeebTeddyStage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.roseBouquet {
+  position: absolute;
+  right: -24px;
+  bottom: 18px;
+  width: 68px;
+  height: 84px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+  transform: rotate(8deg);
+}
+
+@media (max-width: 900px) {
+  .cinemaStage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .projectorRig {
+    transform: scale(0.85);
+  }
+
+  .lightBeamWrap {
+    display: none;
+  }
+
+  .curtainFabric {
+    padding: 1rem 1rem 1.2rem;
+  }
+
+  .cinemaControls {
+    flex-wrap: wrap;
+    border-radius: 14px;
+  }
+
+  .apologyRow {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .apologyRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================================
+   Royal Envelope in Teddy's Hand & Creative Letter Reveal
+   ============================================================================ */
+
+.royalEnvelopeBtn {
+  pointer-events: auto;
+  position: relative;
+  margin-left: -18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 6;
+  transform-origin: center center;
+  animation: royalEnvFloat 3.2s ease-in-out infinite;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.royalEnvelopeBtn:hover,
+.royalEnvelopeBtn:focus-visible {
+  transform: scale(1.12) rotate(-4deg);
+  filter: drop-shadow(0 0 14px rgba(240, 200, 110, 0.78));
+  outline: none;
+}
+
+.royalEnvelopeSvg {
+  width: 66px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.royalEnvelopeTag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff2c6;
+  background: linear-gradient(135deg, rgba(109, 11, 34, 0.92), rgba(56, 5, 17, 0.95));
+  border: 1px solid rgba(229, 185, 92, 0.7);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes royalEnvFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.royalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at center, rgba(35, 8, 18, 0.86), rgba(8, 4, 10, 0.94));
+  backdrop-filter: blur(8px);
+  animation: theatreFadeInOverlay 0.3s ease-out;
+}
+
+@keyframes theatreFadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.royalStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 94vw;
+  max-height: 92vh;
+}
+
+.openingEnvelopeWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  perspective: 1100px;
+}
+
+.openingEnvelope {
+  position: relative;
+  width: min(340px, 84vw);
+  height: 220px;
+  transform-style: preserve-3d;
+  animation: theatreEnvPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theatreEnvPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.openingEnvelopeBack {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #4f0819, #29030c);
+  border: 2px solid #d9ab50;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(229, 185, 92, 0.22);
+}
+
+.openingLetterPeek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 12px;
+  height: 185px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fdf8ec;
+  border: 2px solid #e5b95c;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  animation: theatreLetterRiseOut 0.75s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.openingLetterPeekImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+@keyframes theatreLetterRiseOut {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-92px) scale(1.04);
+  }
+}
+
+.openingEnvelopeFront {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #6d0b22 0%, #450514 100%);
+  border: 2px solid #e5b95c;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.openingEnvelopeFlap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 122px;
+  background: linear-gradient(180deg, #8a122e 0%, #56071a 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top: 2px solid #e5b95c;
+  transform-origin: top center;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  animation: theatreFlapOpen3D 0.6s 0.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes theatreFlapOpen3D {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(175deg);
+    z-index: 1;
+  }
+}
+
+.openingWaxSeal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c81b3d, #7a0a21);
+  border: 2px solid #f4d27a;
+  color: #fff3c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.openingCaption {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #f8dfa0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.revealedLetterCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(64, 9, 24, 0.96), rgba(28, 4, 12, 0.98));
+  border: 2px solid rgba(229, 185, 92, 0.85);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 45px rgba(229, 185, 92, 0.22),
+    inset 0 0 24px rgba(229, 185, 92, 0.12);
+  max-width: min(760px, 92vw);
+  max-height: 90vh;
+  animation: theatreLetterRevealIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theatreLetterRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.closeLetterBtn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 185, 92, 0.65);
+  background: rgba(35, 5, 14, 0.85);
+  color: #fbe5a8;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.closeLetterBtn:hover {
+  background: rgba(138, 18, 46, 0.95);
+  transform: scale(1.08);
+}
+
+.letterHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f6d57f;
+}
+
+.letterCrown {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.letterEyebrow {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.letterFrame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5d88c, #b5822b, #f5d88c);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  max-height: calc(90vh - 140px);
+}
+
+.letterImage {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 158px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fdf8ec;
+}
+
+.letterFooter {
+  display: flex;
+  justify-content: center;
+}
+
+.foldLetterBtn {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 185, 92, 0.75);
+  background: linear-gradient(135deg, #750d26, #4a0616);
+  color: #fff2c6;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.foldLetterBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(229, 185, 92, 0.28);
+}
+
+
+/* ============================================================================
+   Royal Card Beside Envelope & 3D Video Visualization
+   ============================================================================ */
+
+.royalCardBtn {
+  pointer-events: auto;
+  position: relative;
+  margin-left: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 6;
+  transform-origin: center center;
+  animation: royalCardFloat 3.4s ease-in-out infinite 0.4s;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.royalCardBtn:hover,
+.royalCardBtn:focus-visible {
+  transform: scale(1.12) rotate(3deg);
+  filter: drop-shadow(0 0 14px rgba(240, 200, 110, 0.78));
+  outline: none;
+}
+
+.royalCardSvg {
+  width: 54px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.royalCardTag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff2c6;
+  background: linear-gradient(135deg, rgba(92, 9, 29, 0.92), rgba(45, 4, 14, 0.95));
+  border: 1px solid rgba(229, 185, 92, 0.7);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes royalCardFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+.openingCardWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  perspective: 1200px;
+}
+
+.openingCardBook {
+  position: relative;
+  width: min(240px, 70vw);
+  height: 310px;
+  transform-style: preserve-3d;
+  animation: theatreEnvPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.openingCardInside {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, #fff5d6, #e5b95c 65%, #8f631c 100%);
+  border: 2px solid #fff0b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 45px rgba(240, 200, 110, 0.55);
+}
+
+.openingCardSparkle {
+  font-size: 3rem;
+  color: #6d0b22;
+  animation: cardSparklePulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes cardSparklePulse {
+  from {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.2) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+.openingCardCover {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #6d0b22, #380411);
+  border: 2.5px solid #e5b95c;
+  transform-origin: left center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  animation: cardCoverOpen3D 0.85s 0.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardCoverOpen3D {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-145deg);
+    opacity: 0.2;
+  }
+}
+
+.openingCardCrown {
+  font-size: 2.2rem;
+  color: #f6d57f;
+}
+
+.openingCardTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff2c6;
+}
+
+.revealedCardModal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(64, 9, 24, 0.96), rgba(28, 4, 12, 0.98));
+  border: 2px solid rgba(229, 185, 92, 0.85);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 45px rgba(229, 185, 92, 0.24),
+    inset 0 0 24px rgba(229, 185, 92, 0.12);
+  max-width: min(760px, 92vw);
+  max-height: 90vh;
+  animation: theatreLetterRevealIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cardVideoFrame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5d88c, #b5822b, #f5d88c);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  max-height: calc(90vh - 140px);
+}
+
+.cardVideo {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 158px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: #000;
+}

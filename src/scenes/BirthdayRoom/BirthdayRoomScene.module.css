@@ -1,0 +1,767 @@
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: 4.4rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 1.5s ease;
+}
+
+.sceneCandlelight {
+  background: radial-gradient(
+    circle at 50% 62%,
+    #25131b 0%,
+    #110b13 55%,
+    #07070d 100%
+  );
+}
+
+.sceneCelebration {
+  background: radial-gradient(
+    circle at 50% 35%,
+    #4c1d30 0%,
+    #27152a 48%,
+    #0e1424 100%
+  );
+}
+
+.petalCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.decorLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.drapeLeft,
+.drapeRight {
+  position: absolute;
+  top: 0;
+  bottom: 14%;
+  width: clamp(36px, 7vw, 105px);
+  background: repeating-linear-gradient(
+    90deg,
+    #451120 0px,
+    #641d31 16px,
+    #340b17 32px
+  );
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.78);
+  transition: filter 1.2s ease;
+}
+
+.sceneCandlelight .drapeLeft,
+.sceneCandlelight .drapeRight {
+  filter: brightness(0.65);
+}
+
+.drapeLeft {
+  left: 0;
+  border-right: 2px solid rgba(216, 183, 122, 0.35);
+}
+
+.drapeRight {
+  right: 0;
+  border-left: 2px solid rgba(216, 183, 122, 0.35);
+}
+
+.chandelierWrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chandelierChain {
+  width: 3px;
+  height: 22px;
+  background: linear-gradient(180deg, #7d5d2f, #d8b77a);
+}
+
+.chandelierCrown {
+  width: 148px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(216, 183, 122, 0.65);
+}
+
+.chandelierHalo {
+  position: absolute;
+  top: 12px;
+  width: 480px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 150, 0.34) 0%,
+    transparent 70%
+  );
+  opacity: 0.15;
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.sceneCelebration .chandelierHalo {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.garlandSvg {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+}
+
+.bulbDim {
+  fill: rgba(216, 183, 122, 0.32);
+}
+
+.bulbLit {
+  fill: #ffe8a8;
+  filter: drop-shadow(0 0 8px rgba(255, 224, 140, 0.95));
+  animation: bulbTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.spotlightLeft,
+.spotlightRight {
+  position: absolute;
+  top: -10%;
+  width: 42vw;
+  height: 92vh;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(252, 220, 156, 0.22) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.spotlightLeft {
+  left: 8%;
+  transform: rotate(15deg);
+}
+
+.spotlightRight {
+  right: 8%;
+  transform: rotate(-15deg);
+}
+
+.sceneCelebration .spotlightLeft,
+.sceneCelebration .spotlightRight {
+  opacity: 1;
+}
+
+/* Glossy Balloon Bouquets */
+.balloonCluster {
+  position: absolute;
+  bottom: 24%;
+  width: 190px;
+  height: 250px;
+  transition: transform 1.8s var(--ease-royal), opacity 1.2s ease;
+}
+
+.sceneCandlelight .balloonCluster {
+  opacity: 0.55;
+  transform: translateY(14px);
+}
+
+.sceneCelebration .balloonCluster {
+  opacity: 0.98;
+  transform: translateY(-16px);
+}
+
+.clusterLeft {
+  left: clamp(20px, 5vw, 90px);
+}
+
+.clusterRight {
+  right: clamp(20px, 5vw, 90px);
+}
+
+.clusterTopLeft {
+  bottom: auto;
+  top: 12%;
+  left: clamp(70px, 14vw, 220px);
+  transform: scale(0.84);
+}
+
+.clusterTopRight {
+  bottom: auto;
+  top: 12%;
+  right: clamp(70px, 14vw, 220px);
+  transform: scale(0.84);
+}
+
+.glossBalloon {
+  position: absolute;
+  width: 48px;
+  height: 60px;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.35),
+    inset 6px 8px 14px rgba(255, 255, 255, 0.28),
+    0 12px 24px rgba(0, 0, 0, 0.4);
+  animation: balloonBob 4.2s ease-in-out infinite;
+}
+
+.glossBalloon::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  width: 1.5px;
+  height: 92px;
+  background: rgba(216, 183, 122, 0.45);
+}
+
+.balloonBurgundy {
+  left: 8px;
+  top: 26px;
+  background: radial-gradient(circle at 32% 28%, #d63d58, #8c1931 65%, #4a0b19);
+}
+
+.balloonGold {
+  left: 52px;
+  top: 0;
+  animation-delay: 0.7s;
+  background: radial-gradient(circle at 32% 28%, #fff1c7, #d8b77a 65%, #8a6830);
+}
+
+.balloonIvory {
+  left: 96px;
+  top: 28px;
+  animation-delay: 1.4s;
+  background: radial-gradient(circle at 32% 28%, #ffffff, #ebe2d3 68%, #b7aa97);
+}
+
+.balloonRose {
+  left: 30px;
+  top: 64px;
+  animation-delay: 2.1s;
+  background: radial-gradient(circle at 32% 28%, #f26c84, #b1223b 65%, #5c0f1d);
+}
+
+.balloonChampagne {
+  left: 78px;
+  top: 68px;
+  animation-delay: 2.8s;
+  background: radial-gradient(circle at 32% 28%, #fff6df, #e0c290 65%, #9d7a47);
+}
+
+/* Banquet Table, Scattered Petals, Bouquets & Gifts */
+.banquetTable {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 15%;
+  background: linear-gradient(180deg, #331e17 0%, #1a0f0c 100%);
+  border-top: 2px solid rgba(216, 183, 122, 0.42);
+}
+
+.tableRunner {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 76vw);
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(100, 29, 49, 0.65) 12%,
+    rgba(100, 29, 49, 0.72) 88%,
+    transparent 100%
+  );
+  border-inline: 1.5px solid rgba(216, 183, 122, 0.45);
+}
+
+.tablePetal {
+  position: absolute;
+  width: 12px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.tp1 {
+  top: 18%;
+  left: 34%;
+  background: #9e2438;
+  transform: rotate(22deg);
+}
+.tp2 {
+  top: 32%;
+  left: 41%;
+  background: #f5f0e8;
+  transform: rotate(-18deg);
+}
+.tp3 {
+  top: 22%;
+  right: 36%;
+  background: #9e2438;
+  transform: rotate(-28deg);
+}
+.tp4 {
+  top: 38%;
+  right: 42%;
+  background: #f5f0e8;
+  transform: rotate(15deg);
+}
+
+.bouquetLeft,
+.bouquetRight {
+  position: absolute;
+  bottom: 8.5%;
+  width: clamp(105px, 11vw, 145px);
+  z-index: 3;
+}
+
+.bouquetLeft {
+  left: clamp(160px, 20vw, 290px);
+}
+
+.bouquetRight {
+  right: clamp(160px, 20vw, 290px);
+}
+
+.bouquetSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+}
+
+.giftsLeft,
+.giftsRight {
+  position: absolute;
+  bottom: 8.5%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.giftsLeft {
+  left: clamp(32px, 6vw, 120px);
+}
+
+.giftsRight {
+  right: clamp(32px, 6vw, 120px);
+}
+
+.giftBoxLarge,
+.giftBoxSmall,
+.giftBoxTall,
+.giftBoxIvory,
+.giftBoxGreen {
+  position: relative;
+  border-radius: 4px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.62);
+}
+
+.giftBoxLarge {
+  width: 66px;
+  height: 56px;
+  background: linear-gradient(135deg, #7a2138, #4d1221);
+  border: 1px solid rgba(216, 183, 122, 0.45);
+}
+
+.giftBoxSmall {
+  width: 46px;
+  height: 40px;
+  background: linear-gradient(135deg, #2b3c5e, #18233a);
+  border: 1px solid rgba(216, 183, 122, 0.45);
+}
+
+.giftBoxTall {
+  width: 54px;
+  height: 68px;
+  background: linear-gradient(135deg, #9e2438, #5c1221);
+  border: 1px solid rgba(216, 183, 122, 0.45);
+}
+
+.giftBoxIvory {
+  width: 58px;
+  height: 44px;
+  background: linear-gradient(135deg, #f5f0e8, #cfc3b2);
+  border: 1px solid rgba(216, 183, 122, 0.65);
+}
+
+.giftBoxGreen {
+  width: 52px;
+  height: 48px;
+  background: linear-gradient(135deg, #344c3d, #1c2d23);
+  border: 1px solid rgba(216, 183, 122, 0.45);
+}
+
+.giftBow {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid #f5dca4;
+  background: rgba(216, 183, 122, 0.35);
+}
+
+.giftRibbonV {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  background: linear-gradient(90deg, #b89149, #f5dca4, #b89149);
+}
+
+.giftRibbonH {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 8px;
+  background: linear-gradient(180deg, #f5dca4, #b89149);
+}
+
+.headerBlock {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  max-width: 680px;
+  margin-bottom: 0.85rem;
+}
+
+.kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--warm-gold);
+  margin-bottom: 0.2rem;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.greetingMsg {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+  color: var(--moonlight-silver);
+  line-height: 1.45;
+}
+
+.headerAudioSlot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.audioBtn {
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(16, 24, 43, 0.82);
+  border: 1px solid rgba(216, 183, 122, 0.4);
+  color: var(--ivory);
+  font-size: 0.8rem;
+}
+
+.audioBtn:hover {
+  background: rgba(100, 29, 49, 0.78);
+  border-color: var(--warm-gold);
+}
+
+.cakeStage {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem 1rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.wishPrompt {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--warm-gold);
+}
+
+.cakeSvg {
+  width: clamp(320px, 42vw, 480px);
+  height: auto;
+  display: block;
+}
+
+.svgFlame {
+  transform-origin: 0 -36px;
+  animation: flameFlicker 0.65s ease-in-out infinite alternate;
+}
+
+.smokePath {
+  animation: smokeDrift 1.6s ease-out forwards;
+}
+
+.sliceGroup {
+  animation: sliceSlideIn 0.65s var(--ease-royal) both;
+}
+
+.cakeActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.primaryBtn {
+  padding: 0.72rem 1.5rem;
+  border-radius: 999px;
+  background: var(--deep-burgundy);
+  border: 1px solid var(--warm-gold);
+  color: var(--ivory);
+  font-size: 0.92rem;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background: var(--rose-red);
+}
+
+.secondaryBtn {
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(16, 24, 43, 0.78);
+  border: 1px solid rgba(216, 183, 122, 0.4);
+  color: var(--moonlight-silver);
+  font-size: 0.85rem;
+}
+
+.teddyAnchor {
+  position: fixed;
+  bottom: 14px;
+  left: 18px;
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teddyNearCake {
+  transform: translateX(calc(50vw - 230px)) translateY(-22px) scale(1.08);
+}
+
+.teddyWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.offeredSlice {
+  position: absolute;
+  right: -28px;
+  bottom: 42px;
+  width: 78px;
+  height: 64px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  animation: offerSlice 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+@keyframes offerSlice {
+  from {
+    opacity: 0;
+    transform: translate(-18px, 10px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.12);
+  }
+}
+
+@media (max-width: 768px) {
+  .teddyNearCake {
+    transform: translateX(calc(50vw - 125px)) translateY(-12px) scale(1.04);
+  }
+}
+
+/* Extra Dancing Teddies with Birthday Caps when Cake is Cut */
+.dancingTeddies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.dancingTeddy {
+  position: fixed;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation:
+    teddyEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    teddyDance 0.75s ease-in-out 0.8s infinite alternate;
+}
+
+.dancingTeddySvg {
+  width: 112px;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+.dancingTeddyLeft1 {
+  left: calc(50vw - 390px);
+  animation-delay: 0.1s, 0.9s;
+}
+
+.dancingTeddyLeft2 {
+  left: calc(50vw - 300px);
+  bottom: 28px;
+  animation-delay: 0.25s, 1.05s;
+}
+
+.dancingTeddyRight1 {
+  right: calc(50vw - 300px);
+  bottom: 26px;
+  animation-delay: 0.2s, 1s;
+}
+
+.dancingTeddyRight2 {
+  right: calc(50vw - 390px);
+  animation-delay: 0.35s, 1.15s;
+}
+
+@keyframes teddyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes teddyDance {
+  0% {
+    transform: translateY(0) rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg) scale(1.04);
+  }
+  100% {
+    transform: translateY(-2px) rotate(6deg) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .dancingTeddyLeft1 {
+    left: 6px;
+    transform: scale(0.75);
+  }
+  .dancingTeddyLeft2 {
+    left: 64px;
+    transform: scale(0.75);
+  }
+  .dancingTeddyRight1 {
+    right: 64px;
+    transform: scale(0.75);
+  }
+  .dancingTeddyRight2 {
+    right: 6px;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: scale(0.94) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.06) rotate(2deg);
+  }
+}
+
+@keyframes smokeDrift {
+  from {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes sliceSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-18px, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes bulbTwinkle {
+  from {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes balloonBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (max-width: 900px) {
+  .balloonCluster,
+  .giftsLeft,
+  .giftsRight,
+  .bouquetLeft,
+  .bouquetRight {
+    display: none;
+  }
+
+  .teddyAnchor {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    align-self: flex-start;
+    margin-left: 0.5rem;
+    margin-top: 0.5rem;
+  }
+}

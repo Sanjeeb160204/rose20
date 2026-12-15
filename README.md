@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Where the Moon Keeps Her Roses
 
-## Getting Started
+*A little house of beautiful things.*
 
-First, run the development server:
+An interactive, lightweight 2D/2.5D royal mansion birthday experience built with Next.js (App Router), React, TypeScript (strict mode), CSS Modules, GSAP, SVG, HTML Canvas, and Supabase private media storage.
+
+## Rooms
+- **Opening Exterior & PIN Gateway**: Moonlit royal mansion, animated teddy bear guide, and on-screen-only 6-digit keypad (`scrypt` server-side verification).
+- **Royal Foyer**: Marble hall with chandelier, grand staircase, and six uniquely styled doors.
+- **01 — The Garden of Roses**: Interactive red and white roses with floating petals and configurable message slots.
+- **02 — The Poetry Corner**: Ornate gallery frames supporting English, Hindi (Devanagari), mixed-language, and handwritten manuscripts with zoom and fullscreen reading.
+- **03 — The Dance Room**: Burgundy curtains, spotlight reveal, and custom-controlled private video stage.
+- **04 — A Room of Her Own**: Two-page scrapbook diary with page-turn animation and GSAP-coordinated fountain pen handwriting reveal.
+- **05 — The Birthday Celebration Room**: Lighting reveal, fairy lights, balloons, dark-chocolate cake with candle-blowing and cake-cutting interactions, and room-scoped music controls.
+- **06 — A Message From Me**: Private burgundy cinema with multi-video gallery and signed-URL playback.
+
+## Quick Start
 
 ```bash
+npm install
+node scripts/hash-passcode.mjs 171207
+# Copy output into .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+- [Project Architecture](docs/PROJECT_ARCHITECTURE.md)
+- [Content Management Guide](docs/CONTENT_MANAGEMENT_GUIDE.md)
+- [Asset Creation Guide](docs/ASSET_CREATION_GUIDE.md)
+- [Security Notes](docs/SECURITY_NOTES.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
