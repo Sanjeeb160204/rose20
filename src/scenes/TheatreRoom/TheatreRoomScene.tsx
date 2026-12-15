@@ -530,6 +530,7 @@ export function TheatreRoomScene() {
               }`}
             >
               <video
+                crossOrigin="anonymous"
                 ref={videoRef}
                 key={currentVideoMeta.src}
                 src={currentVideoMeta.src}
@@ -983,6 +984,8 @@ export function TheatreRoomScene() {
                 </button>
                 <div className={styles.cardVideoFrame}>
                   <video
+                    crossOrigin="anonymous"
+                crossOrigin="anonymous"
                     src="/api/media/redirect?key=videos/card.mp4"
                     className={styles.cardVideo}
                     controls

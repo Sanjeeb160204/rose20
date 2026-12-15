@@ -572,6 +572,7 @@ export function BirthdayRoomScene() {
       />
 
       <audio
+        crossOrigin="anonymous"
         ref={audioRef}
         src="/songs/आज तेरा दिन है.mp3"
         autoPlay

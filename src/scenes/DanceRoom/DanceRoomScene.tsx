@@ -269,6 +269,7 @@ export function DanceRoomScene() {
       </section>
 
       <audio
+        crossOrigin="anonymous"
         ref={audioRef}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
