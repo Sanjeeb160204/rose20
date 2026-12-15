@@ -8,7 +8,7 @@ export function isValidMediaKey(key: string): boolean {
   if (key.startsWith('/') || key.includes('..') || key.includes('\\')) {
     return false;
   }
-  return /^[a-zA-Z0-9._/-]+$/.test(key);
+  return !/[\x00-\x1f\x7f]/.test(key);
 }
 
 export async function createSignedMediaUrl(mediaKey: string): Promise<{
