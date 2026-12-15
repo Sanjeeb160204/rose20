@@ -114,15 +114,6 @@ export function TeddyBear({
           </filter>
         </defs>
 
-        {/* Ground contact shadow */}
-        <ellipse
-          cx="110"
-          cy={isSitting ? 242 : 254}
-          rx={isSitting ? 62 : 52}
-          ry="12"
-          fill="url(#floorShadow)"
-        />
-
         {/* Legs */}
         {isSitting ? (
           <g filter="url(#plushSoftShadow)">

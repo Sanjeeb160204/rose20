@@ -216,6 +216,21 @@ export function DanceRoomScene() {
                 </span>
               </div>
               <div className={styles.playerControls}>
+                <input
+                  type="range"
+                  min={0}
+                  max={duration || selectedSong.durationSeconds || 0}
+                  value={currentTime}
+                  onChange={(e) => {
+                    const nextTime = Number(e.target.value);
+                    setCurrentTime(nextTime);
+                    if (audioRef.current) {
+                      audioRef.current.currentTime = nextTime;
+                    }
+                  }}
+                  aria-label="Seek song position"
+                  style={{ width: '130px', accentColor: '#d8b77a', cursor: 'pointer' }}
+                />
                 <span className={styles.timeText}>
                   {formatTime(currentTime)} /{' '}
                   {formatTime(duration || selectedSong.durationSeconds || 0)}
