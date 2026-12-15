@@ -541,6 +541,12 @@ export function BirthdayRoomScene() {
     );
   }, [candlesBlown, sayDialogue, setCandlesBlown, setTeddyPose, startMusic]);
 
+  useEffect(() => {
+    if (signedMusic.url && !musicPlaying) {
+      startMusic();
+    }
+  }, [signedMusic.url, musicPlaying, startMusic]);
+
   const handleCutCake = () => {
     if (cakeCut) return;
     setCakeCut(true);
