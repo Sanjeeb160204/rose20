@@ -222,10 +222,34 @@ export function DanceRoomScene() {
                 </span>
                 <button
                   type="button"
+                  onClick={() => {
+                    const idx = SONGS_MANIFEST.findIndex((s) => s.id === selectedSong.id);
+                    const prev = SONGS_MANIFEST[(idx - 1 + SONGS_MANIFEST.length) % SONGS_MANIFEST.length];
+                    if (prev) handleSelectSong(prev);
+                  }}
+                  className={styles.playPauseBtn}
+                  aria-label="Previous song"
+                >
+                  ⏮
+                </button>
+                <button
+                  type="button"
                   onClick={handleTogglePlayPause}
                   className={styles.playPauseBtn}
                 >
                   {isPlaying ? 'Pause' : 'Play'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = SONGS_MANIFEST.findIndex((s) => s.id === selectedSong.id);
+                    const next = SONGS_MANIFEST[(idx + 1) % SONGS_MANIFEST.length];
+                    if (next) handleSelectSong(next);
+                  }}
+                  className={styles.playPauseBtn}
+                  aria-label="Next song"
+                >
+                  ⏭
                 </button>
               </div>
             </div>

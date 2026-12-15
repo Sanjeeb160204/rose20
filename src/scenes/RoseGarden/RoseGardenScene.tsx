@@ -415,7 +415,7 @@ export function RoseGardenScene() {
 
   useEffect(() => {
     setTeddyPose('pointing-right');
-    sayDialogue(room.teddyIntro, 7500);
+    sayDialogue('Click on any rose to open a special message for you!', 7500);
   }, [room.teddyIntro, sayDialogue, setTeddyPose]);
 
   // Lightweight floating rose petals canvas
