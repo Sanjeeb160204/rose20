@@ -24,7 +24,7 @@ export function getSessionTtlSeconds(): number {
  * using scrypt and constant-time comparison.
  */
 export async function verifyPasscode(pin: string): Promise<boolean> {
-  if (!/^\d{6}$/.test(pin)) {
+  if (!/^\d{8}$/.test(pin)) {
     return false;
   }
 
