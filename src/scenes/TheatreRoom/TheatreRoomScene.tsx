@@ -985,7 +985,6 @@ export function TheatreRoomScene() {
                 <div className={styles.cardVideoFrame}>
                   <video
                     crossOrigin="anonymous"
-                crossOrigin="anonymous"
                     src="/api/media/redirect?key=videos/card.mp4"
                     className={styles.cardVideo}
                     controls
