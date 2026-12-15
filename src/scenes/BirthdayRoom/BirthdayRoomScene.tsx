@@ -581,7 +581,7 @@ export function BirthdayRoomScene() {
       <audio
         crossOrigin="anonymous"
         ref={audioRef}
-        src="/songs/आज तेरा दिन है.mp3"
+        src="/api/media/redirect?key=songs/%E0%A4%86%E0%A4%9C%20%E0%A4%A4%E0%A5%87%E0%A4%B0%E0%A4%BE%20%E0%A4%A6%E0%A4%BF%E0%A4%A8%20%E0%A4%B9%E0%A5%88.mp3"
         autoPlay
         loop
         preload="auto"
