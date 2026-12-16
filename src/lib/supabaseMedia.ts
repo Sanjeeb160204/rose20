@@ -1,7 +1,7 @@
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const SIGNED_URL_EXPIRY_SECONDS = 3600; // 1 hour (supports long video playback & seeking)
+const SIGNED_URL_EXPIRY_SECONDS = 86400; // 24 hours (maximizes browser cache reuse)
 
 export function getCacheControlForMediaKey(key: string): string {
   const lower = key.toLowerCase();

@@ -23,6 +23,6 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.redirect(result.url, {
     status: 302,
-    headers: { 'Cache-Control': 'private, max-age=3600' },
+    headers: { 'Cache-Control': 'private, max-age=86400' },
   });
 }
