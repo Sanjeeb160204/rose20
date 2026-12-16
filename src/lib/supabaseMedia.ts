@@ -1,7 +1,21 @@
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const SIGNED_URL_EXPIRY_SECONDS = 120;
+const SIGNED_URL_EXPIRY_SECONDS = 3600; // 1 hour (supports long video playback & seeking)
+
+export function getCacheControlForMediaKey(key: string): string {
+  const lower = key.toLowerCase();
+  if (lower === 'songs/stage.png' || lower === 'gallery/wall.png') {
+    return 'private, max-age=2592000'; // 30 days for background images
+  }
+  if (lower.startsWith('videos/')) {
+    return 'private, max-age=86400'; // 24 hours for videos
+  }
+  if (lower.startsWith('songs/')) {
+    return 'private, max-age=86400'; // 24 hours for audio
+  }
+  return 'private, max-age=604800'; // 7 days for static images
+}
 
 export function isValidMediaKey(key: string): boolean {
   if (!key || key.length > 256) return false;
@@ -45,6 +59,7 @@ export async function createSignedMediaUrl(mediaKey: string): Promise<{
     const command = new GetObjectCommand({
       Bucket: bucket,
       Key: mediaKey,
+      ResponseCacheControl: getCacheControlForMediaKey(mediaKey),
     });
 
     const url = await getSignedUrl(client, command, {
